@@ -1,7 +1,8 @@
 package com.treepeople.leapmindtts.controller.user;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.treepeople.leapmindtts.exception.UserNotFoundException;
+import com.treepeople.leapmindtts.exception.GlobalExceptionHandler;
+import com.treepeople.leapmindtts.exception.ResourceNotFoundException;
 import com.treepeople.leapmindtts.pojo.dto.MarkReviewedRequest;
 import com.treepeople.leapmindtts.pojo.vo.ReviewReminderVO;
 import com.treepeople.leapmindtts.service.user.ReviewReminderService;
@@ -68,7 +69,7 @@ class UserProfileControllerTest {
         UserProfileController controller = new UserProfileController(reviewReminderService);
         mockMvc = MockMvcBuilders.standaloneSetup(controller)
                 .setMessageConverters(new MappingJackson2HttpMessageConverter(objectMapper))
-                .setControllerAdvice()
+                .setControllerAdvice(new GlobalExceptionHandler())
                 .build();
     }
 
@@ -138,16 +139,16 @@ class UserProfileControllerTest {
         }
 
         @Test
-        @DisplayName("Service 抛出异常时返回 400")
-        void shouldReturn400WhenServiceThrowsException() throws Exception {
+        @DisplayName("Service 抛出异常时返回 500")
+        void shouldReturn500WhenServiceThrowsException() throws Exception {
             Long userId = 1L;
             when(reviewReminderService.getReviewReminders(userId))
                     .thenThrow(new RuntimeException("数据库连接失败"));
 
             mockMvc.perform(get("/api/user-profile/{userId}/review-reminders", userId))
-                    .andExpect(status().isBadRequest())
-                    .andExpect(jsonPath("$.code").value(400))
-                    .andExpect(jsonPath("$.message").value("数据库连接失败"));
+                    .andExpect(status().isInternalServerError())
+                    .andExpect(jsonPath("$.code").value(500))
+                    .andExpect(jsonPath("$.message", containsString("数据库连接失败")));
         }
 
         @Test
@@ -238,20 +239,20 @@ class UserProfileControllerTest {
         }
 
         @Test
-        @DisplayName("提醒不存在时返回 400")
-        void shouldReturn400WhenReminderNotFound() throws Exception {
+        @DisplayName("提醒不存在时返回 404")
+        void shouldReturn404WhenReminderNotFound() throws Exception {
             Long userId = 1L;
             MarkReviewedRequest request = new MarkReviewedRequest();
             request.setReminderId(999L);
 
             when(reviewReminderService.markAsReviewed(eq(userId), any(MarkReviewedRequest.class)))
-                    .thenThrow(new UserNotFoundException("复习提醒不存在，ID: 999"));
+                    .thenThrow(new ResourceNotFoundException("复习提醒不存在，ID: 999"));
 
             mockMvc.perform(post("/api/user-profile/{userId}/mark-reviewed", userId)
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
-                    .andExpect(status().isBadRequest())
-                    .andExpect(jsonPath("$.code").value(400))
+                    .andExpect(status().isNotFound())
+                    .andExpect(jsonPath("$.code").value(404))
                     .andExpect(jsonPath("$.message", containsString("复习提醒不存在")));
         }
 
@@ -338,15 +339,15 @@ class UserProfileControllerTest {
         }
 
         @Test
-        @DisplayName("Service 抛出异常时返回 400")
-        void shouldReturn400WhenServiceThrowsException() throws Exception {
+        @DisplayName("Service 抛出异常时返回 500")
+        void shouldReturn500WhenServiceThrowsException() throws Exception {
             Long userId = 1L;
             when(reviewReminderService.getAllReminders(userId))
                     .thenThrow(new RuntimeException("查询失败"));
 
             mockMvc.perform(get("/api/user-profile/{userId}/review-history", userId))
-                    .andExpect(status().isBadRequest())
-                    .andExpect(jsonPath("$.code").value(400));
+                    .andExpect(status().isInternalServerError())
+                    .andExpect(jsonPath("$.code").value(500));
         }
     }
 }

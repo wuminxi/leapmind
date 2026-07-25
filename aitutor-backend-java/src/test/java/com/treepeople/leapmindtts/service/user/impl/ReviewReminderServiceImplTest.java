@@ -1,6 +1,6 @@
 package com.treepeople.leapmindtts.service.user.impl;
 
-import com.treepeople.leapmindtts.exception.UserNotFoundException;
+import com.treepeople.leapmindtts.exception.ResourceNotFoundException;
 import com.treepeople.leapmindtts.mapper.ReviewReminderMapper;
 import com.treepeople.leapmindtts.pojo.dto.MarkReviewedRequest;
 import com.treepeople.leapmindtts.pojo.entity.ReviewReminder;
@@ -221,7 +221,7 @@ class ReviewReminderServiceImplTest {
         }
 
         @Test
-        @DisplayName("提醒不存在时抛出 UserNotFoundException")
+        @DisplayName("提醒不存在时抛出 ResourceNotFoundException")
         void shouldThrowExceptionWhenReminderNotFound() {
             // Given
             Long userId = 1L;
@@ -230,7 +230,7 @@ class ReviewReminderServiceImplTest {
 
             // When & Then
             assertThatThrownBy(() -> reviewReminderService.markAsReviewed(userId, request))
-                    .isInstanceOf(UserNotFoundException.class)
+                    .isInstanceOf(ResourceNotFoundException.class)
                     .hasMessageContaining("复习提醒不存在")
                     .hasMessageContaining("999");
 
