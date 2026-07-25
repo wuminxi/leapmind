@@ -19,6 +19,4 @@ public class LeapMindTtsApplication {
 		SpringApplication.run(LeapMindTtsApplication.class, args);
 	}
 
-
-
 }
