@@ -52,15 +52,8 @@ public class UserProfileController {
     @GetMapping("/{userId}/review-reminders")
     public ResponseEntity<ApiResponse<List<ReviewReminderVO>>> getReviewReminders(@PathVariable Long userId) {
         log.info("查询用户 {} 的待复习提醒", userId);
-
-        try {
-            List<ReviewReminderVO> reminders = reviewReminderService.getReviewReminders(userId);
-            return ResponseEntity.ok(ApiResponse.success(reminders, "查询待复习提醒成功"));
-        } catch (Exception e) {
-            log.error("查询用户 {} 待复习提醒失败: {}", userId, e.getMessage());
-            return ResponseEntity.badRequest()
-                    .body(ApiResponse.error(400, e.getMessage()));
-        }
+        List<ReviewReminderVO> reminders = reviewReminderService.getReviewReminders(userId);
+        return ResponseEntity.ok(ApiResponse.success(reminders, "查询待复习提醒成功"));
     }
 
     /**
@@ -86,15 +79,8 @@ public class UserProfileController {
             @PathVariable Long userId,
             @RequestBody @Valid MarkReviewedRequest request) {
         log.info("用户 {} 标记复习提醒 {} 为已复习", userId, request.getReminderId());
-
-        try {
-            ReviewReminderVO result = reviewReminderService.markAsReviewed(userId, request);
-            return ResponseEntity.ok(ApiResponse.success(result, "标记已复习成功"));
-        } catch (Exception e) {
-            log.error("用户 {} 标记已复习失败: {}", userId, e.getMessage());
-            return ResponseEntity.badRequest()
-                    .body(ApiResponse.error(400, e.getMessage()));
-        }
+        ReviewReminderVO result = reviewReminderService.markAsReviewed(userId, request);
+        return ResponseEntity.ok(ApiResponse.success(result, "标记已复习成功"));
     }
 
     /**
@@ -107,14 +93,7 @@ public class UserProfileController {
     @GetMapping("/{userId}/review-history")
     public ResponseEntity<ApiResponse<List<ReviewReminderVO>>> getReviewHistory(@PathVariable Long userId) {
         log.info("查询用户 {} 的所有复习记录", userId);
-
-        try {
-            List<ReviewReminderVO> reminders = reviewReminderService.getAllReminders(userId);
-            return ResponseEntity.ok(ApiResponse.success(reminders, "查询复习记录成功"));
-        } catch (Exception e) {
-            log.error("查询用户 {} 复习记录失败: {}", e.getMessage());
-            return ResponseEntity.badRequest()
-                    .body(ApiResponse.error(400, e.getMessage()));
-        }
+        List<ReviewReminderVO> reminders = reviewReminderService.getAllReminders(userId);
+        return ResponseEntity.ok(ApiResponse.success(reminders, "查询复习记录成功"));
     }
 }

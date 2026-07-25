@@ -77,15 +77,8 @@ public class EventCollectionController {
     @PostMapping("/collect")
     public ResponseEntity<ApiResponse<EventCollection>> collectEvent(@RequestBody EventCollection event) {
         log.info("采集事件，模块: {}, 类型: {}", event.getModule(), event.getEventType());
-
-        try {
-            EventCollection saved = eventCollectionService.collectEvent(event);
-            return ResponseEntity.ok(ApiResponse.success(saved, "事件采集成功"));
-        } catch (Exception e) {
-            log.error("事件采集失败: {}", e.getMessage());
-            return ResponseEntity.badRequest()
-                    .body(ApiResponse.error(400, e.getMessage()));
-        }
+        EventCollection saved = eventCollectionService.collectEvent(event);
+        return ResponseEntity.ok(ApiResponse.success(saved, "事件采集成功"));
     }
 
     /**
@@ -100,15 +93,8 @@ public class EventCollectionController {
     @PostMapping("/collect/batch")
     public ResponseEntity<ApiResponse<List<EventCollection>>> collectEvents(@RequestBody List<EventCollection> events) {
         log.info("批量采集事件，共 {} 条", events.size());
-
-        try {
-            List<EventCollection> saved = eventCollectionService.collectEvents(events);
-            return ResponseEntity.ok(ApiResponse.success(saved, "批量事件采集成功"));
-        } catch (Exception e) {
-            log.error("批量事件采集失败: {}", e.getMessage());
-            return ResponseEntity.badRequest()
-                    .body(ApiResponse.error(400, e.getMessage()));
-        }
+        List<EventCollection> saved = eventCollectionService.collectEvents(events);
+        return ResponseEntity.ok(ApiResponse.success(saved, "批量事件采集成功"));
     }
 
     /**
@@ -121,15 +107,8 @@ public class EventCollectionController {
     @GetMapping("/unprocessed/{module}")
     public ResponseEntity<ApiResponse<List<EventCollection>>> getUnprocessedEvents(@PathVariable String module) {
         log.info("查询模块 {} 未处理的事件", module);
-
-        try {
-            List<EventCollection> events = eventCollectionService.getUnprocessedEvents(module);
-            return ResponseEntity.ok(ApiResponse.success(events, "查询未处理事件成功"));
-        } catch (Exception e) {
-            log.error("查询模块 {} 未处理事件失败: {}", module, e.getMessage());
-            return ResponseEntity.badRequest()
-                    .body(ApiResponse.error(400, e.getMessage()));
-        }
+        List<EventCollection> events = eventCollectionService.getUnprocessedEvents(module);
+        return ResponseEntity.ok(ApiResponse.success(events, "查询未处理事件成功"));
     }
 
     /**
@@ -142,15 +121,8 @@ public class EventCollectionController {
     @GetMapping("/user/{userId}")
     public ResponseEntity<ApiResponse<List<EventCollection>>> getUserEvents(@PathVariable Long userId) {
         log.info("查询用户 {} 的事件数据", userId);
-
-        try {
-            List<EventCollection> events = eventCollectionService.getUserEvents(userId);
-            return ResponseEntity.ok(ApiResponse.success(events, "查询用户事件成功"));
-        } catch (Exception e) {
-            log.error("查询用户 {} 事件失败: {}", userId, e.getMessage());
-            return ResponseEntity.badRequest()
-                    .body(ApiResponse.error(400, e.getMessage()));
-        }
+        List<EventCollection> events = eventCollectionService.getUserEvents(userId);
+        return ResponseEntity.ok(ApiResponse.success(events, "查询用户事件成功"));
     }
 
     /**
@@ -163,14 +135,7 @@ public class EventCollectionController {
     @PutMapping("/{eventId}/processed")
     public ResponseEntity<ApiResponse<String>> markAsProcessed(@PathVariable Long eventId) {
         log.info("标记事件 {} 为已处理", eventId);
-
-        try {
-            eventCollectionService.markAsProcessed(eventId);
-            return ResponseEntity.ok(ApiResponse.success("标记已处理成功"));
-        } catch (Exception e) {
-            log.error("标记事件 {} 已处理失败: {}", eventId, e.getMessage());
-            return ResponseEntity.badRequest()
-                    .body(ApiResponse.error(400, e.getMessage()));
-        }
+        eventCollectionService.markAsProcessed(eventId);
+        return ResponseEntity.ok(ApiResponse.success("标记已处理成功"));
     }
 }

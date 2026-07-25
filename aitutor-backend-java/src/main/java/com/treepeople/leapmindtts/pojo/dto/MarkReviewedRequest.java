@@ -1,7 +1,7 @@
 package com.treepeople.leapmindtts.pojo.dto;
 
-import lombok.Data;
 import jakarta.validation.constraints.NotNull;
+import lombok.Data;
 
 /**
  * 标记已复习请求 DTO

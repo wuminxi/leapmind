@@ -1,6 +1,6 @@
 package com.treepeople.leapmindtts.service.user.impl;
 
-import com.treepeople.leapmindtts.exception.UserNotFoundException;
+import com.treepeople.leapmindtts.exception.ResourceNotFoundException;
 import com.treepeople.leapmindtts.mapper.ReviewReminderMapper;
 import com.treepeople.leapmindtts.pojo.dto.MarkReviewedRequest;
 import com.treepeople.leapmindtts.pojo.entity.ReviewReminder;
@@ -12,7 +12,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 /**
@@ -78,11 +80,11 @@ public class ReviewReminderServiceImpl implements ReviewReminderService {
         // 1. 查询提醒记录是否存在
         ReviewReminder reminder = reviewReminderMapper.selectById(request.getReminderId());
         if (reminder == null) {
-            throw new UserNotFoundException("复习提醒不存在，ID: " + request.getReminderId());
+            throw new ResourceNotFoundException("复习提醒不存在，ID: " + request.getReminderId());
         }
 
         // 2. 校验记录归属权，防止越权操作
-        if (!java.util.Objects.equals(reminder.getUserId(), userId)) {
+        if (!Objects.equals(reminder.getUserId(), userId)) {
             throw new IllegalArgumentException("复习提醒不属于当前用户");
         }
 
@@ -112,7 +114,7 @@ public class ReviewReminderServiceImpl implements ReviewReminderService {
         List<ReviewReminder> reviewed = reviewReminderMapper.selectByUserIdAndStatus(userId, 1);
 
         // 合并列表：未复习在前，已复习在后
-        java.util.ArrayList<ReviewReminder> allReminders = new java.util.ArrayList<>(unreviewed);
+        List<ReviewReminder> allReminders = new ArrayList<>(unreviewed);
         allReminders.addAll(reviewed);
         return allReminders.stream()
                 .map(this::convertToVO)
