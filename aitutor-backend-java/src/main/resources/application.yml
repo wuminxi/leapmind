@@ -42,43 +42,37 @@ logging:
 # 阿里云语音识别配置
 asr:
   api:
-    key: 1NKi3NqL8jyXC8PK
+    key: ${ASR_API_KEY:}
   app:
-    key: 1NKi3NqL8jyXC8PK # AppKey
+    key: ${ASR_APP_KEY:1NKi3NqL8jyXC8PK}
   region: cn-shanghai # 阿里云区域
 
 # AI服务配置
 ai:
   api:
-    key: sk-ead3ef8a1ef941bab04b2b530ed24a34
-  prompt: '你是一个聪明且体贴的老师，请简洁的回答以下这个问题，回答完后需要加入"还有其他问题欢迎继续问我呀。”'
+    key: ${AI_API_KEY:}
+  prompt: '你是一个聪明且体贴的老师，请简洁的回答以下这个问题，回答完后需要加入”还有其他问题欢迎继续问我呀。”'
 
 # 阿里云TTS配置
 tts:
   api:
     key: # 这个将通过TokenService动态获取
   app:
-    key: 1NKi3NqL8jyXC8PK
+    key: ${TTS_APP_KEY:1NKi3NqL8jyXC8PK}
   voice: zhixiaoxia # 发音人配置
 
 # 阿里云AccessKey配置
 aliyun:
-  access-key-id: LTAI5t9BuGenr8gDhn4uhcuN
-  access-key-secret: jSBcno7mVpZTAgvSlgIpu5f75mok1c
-#  用户登录名称 leapmind-test1@1808062431290363.onaliyun.com
-#  AccessKey ID LTAI5tKGcC3cuDmpMJgAVPji
-#  AccessKey Secret 1KUTUz13LT221pcJWL8sXviTZZ0hGd
+  access-key-id: ${ALIYUN_ACCESS_KEY_ID:}
+  access-key-secret: ${ALIYUN_ACCESS_KEY_SECRET:}
   sms:
-    accessKeyId: LTAI5tKGcC3cuDmpMJgAVPji
-    accessKeySecret: 1KUTUz13LT221pcJWL8sXviTZZ0hGd
+    accessKeyId: ${ALIYUN_SMS_ACCESS_KEY_ID:}
+    accessKeySecret: ${ALIYUN_SMS_ACCESS_KEY_SECRET:}
     endpoint: dysmsapi.aliyuncs.com
     sMVCode:
-      signName: 阿里云短信测试
-      templateCode: SMS_154950909
+      signName: ${ALIYUN_SMS_SIGN_NAME:阿里云短信测试}
+      templateCode: ${ALIYUN_SMS_TEMPLATE_CODE:SMS_154950909}
       limitTime: 2
-
-
-
 
 # 文本润色配置 (Text Polishing Configuration)
 text-polishing:
@@ -117,20 +111,20 @@ text-polishing:
 baidu:
   speech:
     app:
-      id: 119539340 # 百度智能云应用ID
+      id: ${BAIDU_SPEECH_APP_ID:}
     api:
-      key: uILerVfsDTL7Qiu5kM118mHL # 百度智能云应用的API Key
+      key: ${BAIDU_SPEECH_API_KEY:}
     secret:
-      key: GVoAUBS9IUioq6dp0P7AgijUfMV6vPGq # 百度智能云应用的Secret Key
+      key: ${BAIDU_SPEECH_SECRET_KEY:}
     format: pcm # 音频格式
     rate: 16000 # 采样率
     dev:
       pid: 1537 # 语言模型ID
   # 为了兼容其他服务的配置键
   asr:
-    api-key: uILerVfsDTL7Qiu5kM118mHL
-    secret-key: GVoAUBS9IUioq6dp0P7AgijUfMV6vPGq
-    app-id: 6986539
+    api-key: ${BAIDU_ASR_API_KEY:}
+    secret-key: ${BAIDU_ASR_SECRET_KEY:}
+    app-id: ${BAIDU_ASR_APP_ID:}
 
 # 分段语音配置 (Segmented Speech Configuration)
 segmented-speech:
@@ -176,10 +170,10 @@ mybatis-plus:
 # 云片短信服务配置
 yunpian:
   sms:
-    api-key: your_yunpian_api_key_here
+    api-key: ${YUNPIAN_SMS_API_KEY:}
     url: https://sms.yunpian.com/v2/sms/single_send.json
-    sign: 【云片网】 # 短信签名，请替换为你的签名
-    template: 您的验证码是 {code} # 验证码模板
+    sign: ${YUNPIAN_SMS_SIGN:【云片网】}
+    template: ${YUNPIAN_SMS_TEMPLATE:您的验证码是 {code}}
     connect-timeout: 10 # 连接超时时间（秒）
     read-timeout: 30 # 读取超时时间（秒）
 
